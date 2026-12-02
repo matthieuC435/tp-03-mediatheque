@@ -24,3 +24,8 @@ GET {{base}}/api/documents?titre=ab
 HTTP 400
 [Asserts]
 jsonpath "$.erreur" exists
+
+GET {{base}}/api/documents?titre=germinal
+HTTP 200
+[Asserts]
+duration < 300
