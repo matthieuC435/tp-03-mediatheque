@@ -11,3 +11,10 @@ Executed requests: 1 (100.0/s)
 Succeeded files:   1 (100.0%)
 Failed files:      0 (0.0%)
 Duration:          10 ms (0h:0m:0s:10ms)
+
+
+# MED 302
+
+## Corrigé ServeurAPI
+
+Il y avait une erreur dans la fonction reservé, l'exception renvoyait un code '200' au lieux de un 409.
