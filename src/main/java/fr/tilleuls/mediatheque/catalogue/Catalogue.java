@@ -13,14 +13,18 @@ import java.util.Optional;
  */
 public class Catalogue {
 
-    private final List<Document> documents = new ArrayList<>();
+    private record Entree(Document document, String titreNormalise) {
+    }
+
+    private final List<Entree> documents = new ArrayList<>();
 
     public synchronized void ajouter(Document document) {
-        documents.add(document);
+        documents.add(new Entree(document, sansAccents(document.titre())));
     }
 
     public Optional<Document> parCode(String code) {
         return documents.stream()
+                .map(Entree::document)
                 .filter(document -> document.code().equals(code))
                 .findFirst();
     }
@@ -33,9 +37,9 @@ public class Catalogue {
     public synchronized List<Document> rechercherParTitre(String texte, int maximum) {
         String recherche = sansAccents(texte);
         List<Document> resultats = new ArrayList<>();
-        for (Document document : documents) {
-            if (sansAccents(document.titre()).contains(recherche)) {
-                resultats.add(document);
+        for (Entree entree : documents) {
+            if (entree.titreNormalise().contains(recherche)) {
+                resultats.add(entree.document());
                 if (resultats.size() == maximum) {
                     break;
                 }
